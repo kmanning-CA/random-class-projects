@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Favorite Hobbies</title>
+  <link rel="stylesheet" href="scratch.css">
+</head>
+<body>
+
+  <header id="top" class="page-header">
+    <h1>Things That Fascinate Me</h1>
+    <nav>
+      <a href="index.html">Professional Site</a>
+      <a href="app.html">My Web App</a>
+      <a href="#hobbies">Hobbies</a>
+      <a href="#video">Video</a>
+      <a href="#tableau">Data</a>
+    </nav>
+  </header>
+
+  <!-- Hobby section with nested lists -->
+  <div class="section" id="hobbies">
+    <h2>My Hobbies</h2>
+    <p>Here are a few things I love to do, with my top three first:</p>
+    <ol>
+      <li>Soccer
+        <ul>
+          <li>Playing on official teams</li>
+          <li>Playing pickup games</li>
+          <li>Watching and following the English Premier League</li>
+        </ul>
+      </li>
+      <li>Programming
+        <ul>
+          <li>Building small web apps</li>
+          <li>Vibe coding random fun projects</li>
+        </ul>
+      </li>
+    </ol>
+
+    <img src="images/soccer.png" alt="Soccer players on a field" width="640">
+  </div>
+
+  <!-- Video section (anchor target) -->
+  <div class="section" id="video">
+    <h2>Something Cool to Watch</h2>
+    <p>Manchester City Completing the Treble </p>
+    <div class="video-wrap">
+      <iframe width="560" height="315"
+        src="https://www.youtube.com/embed/2-vydq64TAA"
+        title="Embedded YouTube video"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+
+  <!-- Tableau section (anchor target) -->
+  <div class="section" id="tableau">
+    <h2>Live Tableau Visualization</h2>
+    <p>This dashboard is fully interactive — try the filters:</p>
+    <div class="tableau-scroll">
+      <iframe
+        src="https://public.tableau.com/views/SalesDashboardbasic/Home?:showVizHome=no&:embed=true"
+        title="Interactive Tableau Sales Dashboard"
+        width="1100" height="1200" frameborder="0" allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <p>Back to the <a href="index.html">professional site</a> | Try my <a href="app.html">web app</a></p>
+  </footer>
+
+</body>
+</html>

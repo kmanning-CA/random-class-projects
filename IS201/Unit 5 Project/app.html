@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wordle Clone</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4f8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 { color: #1a5276; }
+    p { color: #555; max-width: 400px; text-align: center; }
+    #board { display: grid; grid-template-rows: repeat(6, 1fr); gap: 6px; }
+    .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .tile {
+      width: 55px; height: 55px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px; font-weight: bold; text-transform: uppercase;
+      border: 2px solid #c8cdd2;
+      background: #fff; color: #333;
+    }
+    .tile.filled { border-color: #555; animation: pop 0.1s; }
+    .tile.correct { background: #538d4e; color: #fff; }
+    .tile.present { background: #b59f3b; color: #fff; }
+    .tile.absent  { background: #787c7f; color: #fff; }
+    @keyframes pop { 50% { transform: scale(1.1); } }
+    #status { margin-top: 15px; font-size: 18px; font-weight: bold; color: #1a5276; min-height: 28px; }
+    a { color: #1a5276; }
+  </style>
+</head>
+<body>
+  <h1>Wordle</h1>
+  <p>Guess the 5-letter word in 6 tries. Green = right letter, right spot. Yellow = right letter, wrong spot.</p>
+
+  <div id="board"></div>
+  <div id="status"></div>
+  <a href="scratch.html">&larr; Back to scratch page</a>
+
+  <script>
+    const WORDS = ["apple", "brave", "crane", "delta", "eagle", "flour", "grape", "harsh", "ivory", "jolly", "karma", "light", "mango", "noble", "ocean", "piano", "quilt", "rapid", "spark", "tango", "urban", "vivid", "whale", "youth", "zesty"];
+
+    const answer = WORDS[Math.floor(Math.random() * WORDS.length)];
+    const board = document.getElementById("board");
+    const status = document.getElementById("status");
+    let row = 0, col = 0, gameOver = false;
+
+    // Build the 6x5 grid
+    for (let r = 0; r < 6; r++) {
+      const rowEl = document.createElement("div");
+      rowEl.className = "row";
+      for (let c = 0; c < 5; c++) {
+        const tile = document.createElement("div");
+        tile.className = "tile";
+        rowEl.appendChild(tile);
+      }
+      board.appendChild(rowEl);
+    }
+    const tiles = board.querySelectorAll(".tile");
+
+    function currentTile() { return tiles[row * 5 + col]; }
+
+    function check() {
+      // querySelectorAll returns a NodeList, so convert it to an array before slicing.
+      const guess = Array.from(tiles).slice(row * 5, row * 5 + 5).map(t => t.textContent).join("");
+      const used = {};
+      const result = [];
+      // First pass: greens
+      for (let i = 0; i < 5; i++) {
+        if (guess[i] === answer[i]) { result[i] = "correct"; used[answer[i]] = true; }
+      }
+      // Second pass: yellows (respect duplicates)
+      for (let i = 0; i < 5; i++) {
+        if (result[i] === "correct") continue;
+        if (answer.includes(guess[i]) && !used[guess[i]]) { result[i] = "present"; used[guess[i]] = true; }
+        else result[i] = "absent";
+      }
+      return { guess, result };
+    }
+
+    function submit() {
+      if (col < 5) { status.textContent = "Fill all 5 tiles!"; return; }
+      const { guess, result } = check();
+      result.forEach((r, i) => tiles[(row * 5) + i].classList.add(r));
+      if (guess === answer) {
+        status.textContent = "🎉 You got it in " + (row + 1) + " tries!";
+        gameOver = true;
+      } else if (row === 5) {
+        status.textContent = "Out of tries. It was " + answer + ".";
+        gameOver = true;
+      } else {
+        row++; col = 0;
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (gameOver) return;
+      if (e.key === "Enter") { submit(); return; }
+      if (e.key === "Backspace") {
+        if (col > 0) col--;
+        else if (row > 0) { row--; col = 4; }
+        currentTile().textContent = "";
+        currentTile().classList.remove("filled");
+        return;
+      }
+      if (/^[a-zA-Z]$/.test(e.key) && col < 5) {
+        currentTile().textContent = e.key.toLowerCase();
+        currentTile().classList.add("filled");
+        col++;
+      }
+    });
+  </script>
+</body>
+</html>
